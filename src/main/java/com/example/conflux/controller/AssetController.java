@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/conflux/v1/asset")
+@RequestMapping("/asset")
 public class AssetController {
     private final AssetService service;
     private final AssetMapper mapper;

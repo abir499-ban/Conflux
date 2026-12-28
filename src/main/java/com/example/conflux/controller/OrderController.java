@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Optional;
 
 @RestController
-@RequestMapping("/conflux/v1/order")
+@RequestMapping("/order")
 public class OrderController {
     private final  AssetService assetService;
     private  final OrderService orderService;

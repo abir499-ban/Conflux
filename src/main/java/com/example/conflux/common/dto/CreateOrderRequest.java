@@ -10,13 +10,12 @@ import java.math.BigDecimal;
 public record CreateOrderRequest(
         @NotBlank(message = "code of asset cannot be empty,null,blank")
         String code,
-        @NotBlank(message = "order type cannot be empty,null,blank")
+        @NotNull(message = "order type cannot be NULL")
         OrderTypes type,
         @Positive(message = "units need to be positive")
-        @NotNull(message = "units cannot be NULL")
         int units,
+        @NotNull(message = "price needs to be positive")
         @Positive(message = "price needs to be positive")
-        @NotNull(message = "units cannot be NULL")
         BigDecimal price
 ) {
 }
