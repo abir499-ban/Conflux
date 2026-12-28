@@ -1,0 +1,34 @@
+name: Conflux CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Compile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      - name: Compile application
+        run: mvn --batch-mode clean compile
+
+  verify:
+    name: Build and verify
+    needs: compile
+    uses: ./.github/workflows/verify.yml
