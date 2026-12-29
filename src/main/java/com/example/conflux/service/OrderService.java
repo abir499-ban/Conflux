@@ -1,10 +1,15 @@
 package com.example.conflux.service;
 
+import com.example.conflux.common.enums.OrderStatus;
+import com.example.conflux.common.enums.OrderTypes;
 import com.example.conflux.common.mapper.OrderMapper;
 import com.example.conflux.entity.Order;
 import com.example.conflux.repository.OrderRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 public class OrderService {
@@ -17,6 +22,19 @@ public class OrderService {
     public void createOrder(Order order){
         this.repository.save(order);
     }
+
+    public Optional<Order> getOrderById(long id){
+        return this.repository.findById(id);
+    }
+
+    public List<Order> getOrderByStatus(OrderStatus status){
+        return this.repository.findByStatus(status);
+    }
+
+    public List<Order> getOrderByStatusAndSide(OrderStatus status, OrderTypes type){
+        return this.repository.findByStatusAndSide(status, type);
+    }
+
 
 
 
