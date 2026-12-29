@@ -1,6 +1,8 @@
 package com.example.conflux.controller;
 
 import com.example.conflux.common.dto.CreateOrderRequest;
+import com.example.conflux.common.enums.OrderStatus;
+import com.example.conflux.common.enums.OrderTypes;
 import com.example.conflux.common.mapper.OrderMapper;
 import com.example.conflux.entity.Asset;
 import com.example.conflux.entity.Order;
@@ -11,7 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -44,11 +46,21 @@ public class OrderController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Order> getOrderById(
-            @PathVariable long id
+            @PathVariable("id") long id
     ){
         Optional<Order> order = this.orderService.getOrderById(id);
         if(order.isPresent()) return ResponseEntity.ok(order.get());
         return ResponseEntity.notFound().build();
+    }
+
+    @GetMapping("/asset/{code}")
+    public ResponseEntity<?> getOrderWithAssetCode(
+            @PathVariable(value = "code", required = true) String code,
+            @RequestParam(value = "status", required = false)OrderStatus status,
+            @RequestParam(value = "type", required = false)OrderTypes side
+            ){
+        return ResponseEntity.ok(this.orderService.getOrderCompositeFilter(code, status, side));
+
     }
 
 
